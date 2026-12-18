@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Grade Calculator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e0eafc, #cfdef3);
+    min-height: 100vh;
+    padding: 25px 15px;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+    color: white;
+    background: linear-gradient(135deg, #4338ca, #2563eb);
+    border-radius: 15px;
+    max-width: 850px;
+    margin: auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 850px;
+    background: white;
+    padding: 30px;
+    margin: 25px auto;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #4338ca;
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: #374151;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+    width: 100%;
+}
+
+input:focus {
+    border-color: #4338ca;
+    box-shadow: 0 0 5px rgba(67,56,202,0.3);
+}
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+.calculate {
+    background: #4338ca;
+}
+
+.reset {
+    background: #ef4444;
+}
+
+.print {
+    background: #059669;
+}
+
+.result {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    background: #f8fafc;
+    border: 2px solid #c7d2fe;
+    border-radius: 12px;
+    animation: appear 0.5s ease;
+}
+
+.result h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.result-item {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.06);
+}
+
+.result-item p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.result-item h3 {
+    color: #1e293b;
+    font-size: 18px;
+}
+
+.grade {
+    text-align: center;
+    margin-top: 20px;
+    padding: 20px;
+    background: #e0e7ff;
+    border-radius: 10px;
+}
+
+.grade h1 {
+    font-size: 35px;
+    color: #4338ca;
+}
+
+.pass {
+    color: #059669 !important;
+}
+
+.fail {
+    color: #dc2626 !important;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 15px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 22px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .form-grid,
+    .subjects,
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .buttons button {
+        width: 100%;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    header, .container > h2,
+    .form-grid, .subjects,
+    .buttons, footer {
+        display: none !important;
+    }
+
+    .container {
+        box-shadow: none;
+        margin: 0;
+        padding: 10px;
+    }
+
+    .result {
+        display: block !important;
+        border: 1px solid #999;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎓 Student Grade Calculator</h1>
+    <p>Calculate your academic performance easily</p>
+</header>
+
+<div class="container">
+
+    <h2>Student Details</h2>
+
+    <div class="form-grid">
+        <div class="input-group">
+            <label>Student Name</label>
+            <input type="text" id="name" placeholder="Enter student name">
+        </div>
+
+        <div class="input-group">
+            <label>Roll Number</label>
+            <input type="text" id="roll" placeholder="Enter roll number">
+        </div>
+
+        <div class="input-group">
+            <label>Class / Department</label>
+            <input type="text" id="department" placeholder="Enter class or department">
+        </div>
+    </div>
+
+    <h2>Enter Subject Marks</h2>
+
+    <div class="subjects">
+        <div class="input-group">
+            <label>Subject 1</label>
+            <input type="number" id="sub1" placeholder="Marks out of 100" min="0" max="100" step="any">
+        </div>
+
+        <div class="input-group">
+            <label>Subject 2</label>
+            <input type="number" id="sub2" placeholder="Marks out of 100" min="0" max="100" step="any">
+        </div>
+
+        <div class="input-group">
+            <label>Subject 3</label>
+            <input type="number" id="sub3" placeholder="Marks out of 100" min="0" max="100" step="any">
+        </div>
+
+        <div class="input-group">
+            <label>Subject 4</label>
+            <input type="number" id="sub4" placeholder="Marks out of 100" min="0" max="100" step="any">
+        </div>
+
+        <div class="input-group">
+            <label>Subject 5</label>
+            <input type="number" id="sub5" placeholder="Marks out of 100" min="0" max="100" step="any">
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button class="calculate" onclick="calculateGrade()">Calculate Grade</button>
+        <button class="reset" onclick="resetForm()">Reset</button>
+    </div>
+
+    <div class="result" id="result">
+
+        <h2>📊 Student Result</h2>
+
+        <div class="result-grid">
+
+            <div class="result-item">
+                <p>Student Name</p>
+                <h3 id="rname"></h3>
+            </div>
+
+            <div class="result-item">
+                <p>Roll Number</p>
+                <h3 id="rroll"></h3>
+            </div>
+
+            <div class="result-item">
+                <p>Class / Department</p>
+                <h3 id="rdepartment"></h3>
+            </div>
+
+            <div class="result-item">
+                <p>Total Marks</p>
+                <h3 id="total"></h3>
+            </div>
+
+            <div class="result-item">
+                <p>Maximum Marks</p>
+                <h3>500</h3>
+            </div>
+
+            <div class="result-item">
+                <p>Percentage</p>
+                <h3 id="percentage"></h3>
+            </div>
+
+            <div class="result-item">
+                <p>Average Marks</p>
+                <h3 id="average"></h3>
+            </div>
+
+            <div class="result-item">
+                <p>Pass / Fail Status</p>
+                <h3 id="status"></h3>
+            </div>
+
+        </div>
+
+        <div class="grade">
+            <p>Final Grade</p>
+            <h1 id="grade"></h1>
+        </div>
+
+        <div class="buttons" style="margin-top:20px;">
+            <button class="print" onclick="window.print()">🖨 Print Result</button>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Student Grade Calculator | Designed with HTML, CSS & JavaScript
+</footer>
+
+<script>
+
+function calculateGrade() {
+
+    let name = document.getElementById("name").value.trim();
+    let roll = document.getElementById("roll").value.trim();
+    let department = document.getElementById("department").value.trim();
+
+    let marks = [];
+
+    for (let i = 1; i <= 5; i++) {
+        let input = document.getElementById("sub" + i);
+        let value = input.value.trim();
+
+        if (value === "") {
+            alert("Please enter marks for all 5 subjects.");
+            input.focus();
+            return;
+        }
+
+        let mark = Number(value);
+
+        if (!Number.isFinite(mark) || mark < 0 || mark > 100) {
+            alert("Marks must be between 0 and 100.");
+            input.focus();
+            return;
+        }
+
+        marks.push(mark);
+    }
+
+    if (name === "" || roll === "" || department === "") {
+        alert("Please fill all student details.");
+        return;
+    }
+
+    let total = marks.reduce((sum, mark) => sum + mark, 0);
+    let percentage = total / 5;
+    let average = total / 5;
+
+    let grade;
+
+    if (percentage >= 90) {
+        grade = "A+";
+    } else if (percentage >= 80) {
+        grade = "A";
+    } else if (percentage >= 70) {
+        grade = "B";
+    } else if (percentage >= 60) {
+        grade = "C";
+    } else if (percentage >= 50) {
+        grade = "D";
+    } else {
+        grade = "Fail";
+    }
+
+    // Pass status: every subject must have at least 35 marks
+    let passed = marks.every(mark => mark >= 35);
+
+    document.getElementById("rname").textContent = name;
+    document.getElementById("rroll").textContent = roll;
+    document.getElementById("rdepartment").textContent = department;
+    document.getElementById("total").textContent = total + " / 500";
+    document.getElementById("percentage").textContent = percentage.toFixed(2) + "%";
+    document.getElementById("average").textContent = average.toFixed(2);
+    document.getElementById("grade").textContent = grade;
+
+    let status = document.getElementById("status");
+
+    status.textContent = passed ? "PASS" : "FAIL";
+    status.className = passed ? "pass" : "fail";
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function resetForm() {
+
+    document.querySelectorAll("input").forEach(input => {
+        input.value = "";
+    });
+
+    document.getElementById("result").style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
